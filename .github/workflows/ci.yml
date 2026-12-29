@@ -1,0 +1,27 @@
+name: Continuous Integration
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    name: Formula (${{ matrix.os }})
+    strategy:
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # Also checks out this repository as the tap.
+      - uses: Homebrew/actions/setup-homebrew@90345081ed2e15d9782d3fb39f7d70ed114791ef # main
+
+      - name: Audit
+        run: brew audit --strict --online sonsu-lee/tap/templates
+
+      - name: Install
+        run: brew install sonsu-lee/tap/templates
+
+      - name: Test
+        run: brew test sonsu-lee/tap/templates
