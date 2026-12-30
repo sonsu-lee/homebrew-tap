@@ -1,11 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "enabledManagers": ["homebrew", "github-actions"],
-  "branchPrefix": "chore/renovate-",
-  "semanticCommits": "enabled",
-  "semanticCommitType": "chore",
-  "semanticCommitScope": "deps",
-  "commitMessageTopic": "{{depName}}",
-  "automerge": true,
-  "platformAutomerge": false
+  "extends": ["github>sonsu-lee/.github"],
+  "packageRules": [
+    {
+      "description": "Our own package does not have to wait, and the checks install it before it is merged.",
+      "matchPackageNames": ["@sonsu-lee/templates"],
+      "minimumReleaseAge": null,
+      "automerge": true
+    }
+  ]
 }
